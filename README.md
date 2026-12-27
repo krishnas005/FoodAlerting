@@ -2,8 +2,25 @@
 
 **Never miss your favourite dish again.**
 
-Customers ask to be emailed when a sold-out dish is back. Restaurant owners see how many people are waiting for
-each dish, and restock what is wanted most.
+On food delivery apps, a favourite dish is often sold out, and the only way to know when it is back is to
+keep checking. Restaurants, in turn, can't tell how many customers are waiting for it.
+
+FoodAlert helps both sides:
+
+- **Customers** browse restaurants and menus, and tap **Notify me when available** on a sold-out dish. When
+  the restaurant restocks it, they get an email.
+- **Restaurant owners** manage their menu and see how many people are waiting for each sold-out dish, so
+  they know what to restock first.
+
+## How it works
+
+1. The owner restocks a dish. The API updates the database, saves a restock event in the same transaction,
+   and responds right away.
+2. A background worker publishes that event to **Kafka**.
+3. The worker consumes it and creates an email job for each waiting customer.
+4. It sends the emails through Resend, retrying if one fails.
+
+Sending emails never slows down the owner, and a restock event isn't lost if Kafka is down.
 
 ## Features
 
