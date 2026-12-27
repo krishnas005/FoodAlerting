@@ -11,6 +11,19 @@ each dish, and restock what is wanted most.
 - **Owners:** manage one restaurant and its menu, mark dishes in or out of stock, see demand per dish, preview
   the page customers see.
 
+## Tech stack
+
+| Area | Technology |
+|---|---|
+| Backend | Go |
+| Database | PostgreSQL |
+| Caching | Redis |
+| Messaging | Apache Kafka |
+| Email | Resend |
+| Authentication | JWT with refresh tokens, bcrypt |
+| Frontend | React, TypeScript, Vite, Material UI, React Router, Axios |
+| Local setup | Docker Compose |
+
 ## Demo
 
 ![Demo: a customer sets an alert, the owner restocks, the customer is notified](docs/demo.gif)
